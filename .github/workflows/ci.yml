@@ -34,23 +34,18 @@ jobs:
       - name: Typecheck TypeScript
         run: pnpm typecheck
 
-      - name: Build Chrome & Firefox MV3 packages
+      - name: Build Chrome & Firefox MV3 bundles
         run: pnpm build
 
-      - name: Package release zips
-        run: |
-          mkdir -p releases
-          (cd dist/chrome && zip -r ../../releases/questxploit-chrome.zip .)
-          (cd dist/firefox && zip -r ../../releases/questxploit-firefox.zip .)
+      - name: Package .crx, .xpi, .nex & source zip
+        run: pnpm pack
 
-      - name: Upload Chrome artifact
+      - name: Upload release packages
         uses: actions/upload-artifact@v4
         with:
-          name: questxploit-chrome
-          path: releases/questxploit-chrome.zip
-
-      - name: Upload Firefox artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: questxploit-firefox
-          path: releases/questxploit-firefox.zip
+          name: questxploit-packages
+          path: |
+            releases/*.crx
+            releases/*.xpi
+            releases/*.nex
+            releases/*.zip

@@ -3,6 +3,10 @@ dist/
 releases/
 crates/questxploit-core/target/
 *.zip
+*.crx
+*.xpi
+*.nex
+*.pem
 *.log
 .DS_Store
 Thumbs.db

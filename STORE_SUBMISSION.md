@@ -4,11 +4,14 @@
 
 ## Prebuilt Packages
 
-Run `pnpm build` and zip the outputs (already generated in `releases/` locally):
+Run `pnpm build && pnpm pack` to generate release packages in `releases/`:
 
-- **Chrome Web Store**: `releases/questxploit-chrome-v1.0.zip` (contents of `dist/chrome/`)
-- **Firefox Add-ons (AMO)**: `releases/questxploit-firefox-v1.0.zip` (contents of `dist/firefox/`)
+- **Chrome / Brave / Edge / Vivaldi / Arc (direct)**: `releases/questxploit-chromium-v1.0.crx` (self-signed CRX3)
+- **Opera / Opera GX (direct)**: `releases/questxploit-opera-v1.0.nex` (self-signed CRX3 `.nex`)
+- **Firefox / LibreWolf / Zen / Floorp / Waterfox**: `releases/questxploit-firefox-v1.0.xpi` (unsigned XPI — also upload directly to Mozilla AMO for signing)
 - **AMO Source Code Upload** (required by Mozilla reviewers for minified/compiled Rust+TS extensions): `releases/questxploit-source-v1.0.zip`
+
+*(Note: Chrome Web Store accepts `.zip` or `.crx` uploads; if the dashboard asks for a zip, unzip `dist/chrome/` into a zip.)*
 
 ## Important Policy Warning
 
