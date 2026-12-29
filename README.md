@@ -7,10 +7,21 @@
 **Tactical Discord Quest automation deck for Chrome & Firefox (MV3)**  
 Powered by a zero-dependency **Rust / WebAssembly** core + clean **TypeScript** shell.
 
-[![Version](https://img.shields.io/badge/version-1.0-00e5a0?style=flat-square&labelColor=080a0e)](https://github.com/ChroloxPC/QuestXploit/releases)
-[![Core](https://img.shields.io/badge/core-Rust%20%2F%20WASM-ff5370?style=flat-square&labelColor=080a0e)](crates/questxploit-core)
-[![Browsers](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox%20MV3-59c2ff?style=flat-square&labelColor=080a0e)](#install)
-[![License](https://img.shields.io/badge/license-MIT-d7e1ef?style=flat-square&labelColor=080a0e)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/ChroloxPC/QuestXploit?style=for-the-badge&logo=github&label=RELEASE&color=00e5a0&labelColor=2b2d31)](https://github.com/ChroloxPC/QuestXploit/releases/tag/v1.0)
+[![CI](https://img.shields.io/github/actions/workflow/status/ChroloxPC/QuestXploit/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20BUILD&color=22c55e&labelColor=2b2d31)](https://github.com/ChroloxPC/QuestXploit/actions)
+[![Rust](https://img.shields.io/badge/RUST%20%2F%20WASM-CORE%2082KB-ff5370?style=for-the-badge&logo=rust&logoColor=white&labelColor=2b2d31)](#rust-internals)
+
+[![Browsers](https://img.shields.io/badge/BROWSERS-CHROME%20%7C%20FIREFOX%20MV3-59c2ff?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=2b2d31)](#install)
+[![Top Language](https://img.shields.io/github/languages/top/ChroloxPC/QuestXploit?style=for-the-badge&label=TOP%20LANG&labelColor=2b2d31)](https://github.com/ChroloxPC/QuestXploit)
+[![License](https://img.shields.io/badge/LICENSE-MIT-f97316?style=for-the-badge&labelColor=2b2d31)](LICENSE)
+
+[**Download v1.0**](https://github.com/ChroloxPC/QuestXploit/releases/tag/v1.0) ·
+[**Features**](#features) ·
+[**Architecture**](#architecture) ·
+[**Rust Internals**](#rust-internals) ·
+[**Install**](#install) ·
+[**Build from Source**](#build-from-source) ·
+[**Languages**](#languages)
 
 </div>
 
@@ -70,12 +81,48 @@ QuestXploit/
 
 ---
 
+## Rust Internals
+
+End users **never need Rust installed** — `core.wasm` (`82 KB`) is pre-compiled inside both release archives and executed natively by Chrome and Firefox via WebAssembly.
+
+| Export | Purpose |
+| --- | --- |
+| `qx_alloc` / `qx_free` / `qx_last_len` | Linear-memory UTF-8 buffer ABI |
+| `qx_version` | Returns extension core version (`"1.0"`) |
+| `qx_validate_discordsays_url` | Strict HTTPS `*.discordsays.com` URL check |
+| `qx_validate_referer` | Scoped `Referer` allowlist validation |
+| `qx_validate_contract` | Normalizes & validates ACF heartbeat contracts |
+| `qx_patch_super_props` | Base64 decode → desktop prop patch → Base64 encode |
+| `qx_pick_task` | Priority quest task selector + short telemetry code |
+| `qx_next_video_ts` | Safe video progress window calculator |
+| `qx_progress_bar` | Unicode ASCII bar renderer (`█████░░░░░  50%`) |
+| `qx_filter_regions` | Searchable country & US state filter |
+| `qx_alloc_rule_id` / `qx_release_rule_id` | Collision-free DNR dynamic rule ID allocator |
+| `qx_log_push` / `qx_log_dump` / `qx_log_clear` | Bounded 120-line telemetry ring buffer |
+| `qx_clamp_volume` / `qx_is_snowflake` | Audio `[0, 1]` clamp & Discord snowflake check |
+
+---
+
+## Languages
+
+GitHub calculates language percentages automatically from committed source files (shown in the desktop right sidebar):
+
+| Language | Role | Share |
+| --- | --- | --- |
+| **TypeScript** | Extension shell, Discord webpack hooks, quest runner, Cyber Deck UI | ~73.5% |
+| **Rust** | `questxploit-core` compiled to `core.wasm` | ~15.2% |
+| **CSS** | Tactical Terminal / Cyber Deck HUD & popup styles | ~7.3% |
+| **JavaScript** | Cross-browser `build.mjs` bundler script | ~2.6% |
+| **HTML** | Popup & Chrome offscreen host pages | ~1.5% |
+
+---
+
 ## Install
 
 ### Download prebuilt release
-Grab the latest archive from the [Releases](https://github.com/ChroloxPC/QuestXploit/releases) page:
+Grab the latest archive from the [Releases](https://github.com/ChroloxPC/QuestXploit/releases/tag/v1.0) page (no Rust required):
 - **Chrome / Edge / Brave**: unzip `questxploit-chrome-v1.0.zip`, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
-- **Firefox (128+)**: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `manifest.json` inside the unzipped `questxploit-firefox-v1.0.zip` (or install a signed `.xpi`).
+- **Firefox (128+)**: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `manifest.json` inside the unzipped `questxploit-firefox-v1.0.zip`.
 
 ### Build from source
 
