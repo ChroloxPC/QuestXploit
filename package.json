@@ -1,0 +1,25 @@
+{
+  "name": "questxploit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QuestXploit — Tactical Discord Quest automation extension for Chrome & Firefox (MV3).",
+  "author": "Chrolo (https://github.com/ChroloxPC)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build:wasm": "cargo build --manifest-path crates/questxploit-core/Cargo.toml --release --target wasm32-unknown-unknown || (mkdir -p crates/questxploit-core/target/wasm32-unknown-unknown/release && rustc --edition 2021 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=s -C lto=yes -C panic=abort -C strip=symbols crates/questxploit-core/src/lib.rs -o crates/questxploit-core/target/wasm32-unknown-unknown/release/questxploit_core.wasm)",
+    "test:rust": "rustc --edition 2021 --test crates/questxploit-core/src/lib.rs -o ${TMPDIR:-/tmp}/qx_rust_tests && ${TMPDIR:-/tmp}/qx_rust_tests",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs --target=chrome",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

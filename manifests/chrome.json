@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "QuestXploit",
+  "version": "1.0",
+  "description": "Tactical Discord Quest automation deck (Rust/WASM core) for Chrome. By Chrolo — github.com/ChroloxPC",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_popup": "popup/popup.html",
+    "default_title": "QuestXploit"
+  },
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "css": ["qx.css"],
+      "js": ["cs.js"],
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "js": ["qx.js"],
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "enabled": true,
+        "id": "ruleset_1",
+        "path": "rr.json"
+      }
+    ]
+  },
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://canary.discord.com/*",
+    "https://ptb.discord.com/*",
+    "https://*.discordsays.com/*"
+  ],
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "permissions": ["declarativeNetRequestWithHostAccess", "storage", "offscreen", "tabs"],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ],
+      "resources": ["assets/flags/*", "assets/icons/*", "core.wasm"]
+    }
+  ]
+}

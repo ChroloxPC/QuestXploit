@@ -1,0 +1,67 @@
+<!--
+  QuestXploit v1.0 — Tactical Terminal Popup
+  Copyright (c) 2026 Chrolo (https://github.com/ChroloxPC) | MIT
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>QuestXploit</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="hdr-left">
+        <img class="hdr-ico" src="../assets/icons/icon32.png" alt="QX" width="18" height="18" />
+        <span class="hdr-title">QX//DECK</span>
+        <span class="hdr-ver" id="verTag">v1.0</span>
+      </div>
+      <span class="node-badge" id="nodeBadge">PROBE</span>
+    </header>
+
+    <section class="status-box" id="statusOffline" hidden>
+      <div class="status-line">
+        <span class="dot is-off"></span>
+        <span>NO DISCORD QUESTS NODE</span>
+      </div>
+      <p class="status-sub">Launch <code>discord.com/quest-home</code> to attach the tactical deck.</p>
+      <button class="cmd-btn is-primary" id="btnOpen" type="button">LAUNCH QUESTS NODE</button>
+    </section>
+
+    <section class="deck" id="statusOnline" hidden>
+      <div class="meta-line">
+        <span>HOST</span>
+        <strong id="hostVal">discord.com</strong>
+      </div>
+      <div class="meta-line">
+        <span>ACTIVE</span>
+        <strong id="activeVal">IDLE</strong>
+      </div>
+
+      <div class="metrics">
+        <div class="m"><span class="k">ACT</span><span class="v is-act" id="mAct">0</span></div>
+        <div class="m"><span class="k">QUE</span><span class="v is-que" id="mQue">0</span></div>
+        <div class="m"><span class="k">DON</span><span class="v is-don" id="mDon">0</span></div>
+        <div class="m"><span class="k">ERR</span><span class="v is-err" id="mErr">0</span></div>
+      </div>
+
+      <div class="cmd-grid">
+        <button class="cmd-btn is-primary" id="btnScan" type="button">SCAN</button>
+        <button class="cmd-btn" id="btnEnroll" type="button">ENROLL ALL</button>
+        <button class="cmd-btn" id="btnMode" type="button">MODE: SEQ</button>
+        <button class="cmd-btn" id="btnFocus" type="button">FOCUS TAB</button>
+      </div>
+    </section>
+
+    <div class="msg-line" id="msgLine">READY</div>
+
+    <footer class="ftr">
+      <span id="wasmTag">RUST/WASM INIT</span>
+      <a href="https://github.com/ChroloxPC" target="_blank" rel="noopener noreferrer">CHROLO // GH</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

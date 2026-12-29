@@ -1,0 +1,17 @@
+[package]
+name = "questxploit-core"
+version = "1.0.0"
+edition = "2021"
+authors = ["Chrolo <https://github.com/ChroloxPC>"]
+description = "Rust/WASM core engine for QuestXploit v1.0 (Chrome & Firefox MV3)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
